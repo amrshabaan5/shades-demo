@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة آفاق الظل للمقاولات والمظلات والسواتر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+        body { font-family: 'Cairo', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: rgba(30, 41, 59, 0.6);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+        [data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: rgba(255, 255, 255, 0.8);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body[data-theme="dark"] { background-color: #0f172a; color: #f8fafc; }
+        body[data-theme="light"] { background-color: #f8fafc; color: #0f172a; }
+        
+        .glass-card {
+            background-color: var(--bg-secondary);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-blue-500 selection:text-white">
+
+    <!-- الهيدر العلوي -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-slate-900/80 text-white border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-blue-500/25">
+                    ظ
+                </div>
+                <div>
+                    <span class="block text-lg font-bold tracking-tight">آفاق الظل</span>
+                    <span class="block text-xs text-slate-400">للمظلات والسواتر والمقاولات</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <!-- رابط الحاسبة السريع -->
+                <a href="#calculator" class="hidden md:inline-flex items-center gap-1.5 text-sm font-semibold text-blue-400 hover:text-blue-300">
+                    <span>الحاسبة التقديرية</span>
+                </a>
+
+                <!-- زر تبديل الوضع النهاري والليلي -->
+                <button id="themeToggle" onclick="toggleTheme()" 
+                        class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all border border-white/10 text-sm font-medium flex items-center gap-2">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeText">الوضع الليلي</span>
+                </button>
+
+                <a href="https://wa.me/966500000000?text=مرحباً،%20محتاج%20عرض%20سعر%20لمشروع" target="_blank"
+                   class="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm px-6 py-3 rounded-xl transition-all shadow-lg shadow-blue-600/30">
+                    طلب عرض سعر فوري
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- البانر الرئيسي -->
+    <section class="relative overflow-hidden border-b border-white/10 py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 text-blue-400 px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                        <span>توريد وتركيب معتمد في الرياض والدمام</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        هندسة المظلات بأعلى <span class="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">معايير المتانة والجمال</span>.
+                    </h1>
+                    
+                    <p class="text-lg text-slate-400 max-w-2xl leading-relaxed">
+                        نصمم وننفذ المظلات الإنشائية، السواتر المعدنية، والهناجر التجارية والمستودعات بمواصفات مطابقة لكود البناء السعودي، مع ضمان شامل يصل لـ 15 سنة.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10">
+                        <div>
+                            <span class="block text-2xl font-bold">15+</span>
+                            <span class="text-xs text-slate-400">سنة ضمان</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-bold">500+</span>
+                            <span class="text-xs text-slate-400">مشروع منفذ</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-bold">100%</span>
+                            <span class="text-xs text-slate-400">مطابق للبلديات</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#calculator"
+                           class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-center px-8 py-4 rounded-xl shadow-lg shadow-blue-600/30 transition-all">
+                            احسب تكلفة مشروعك الآن ←
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 relative">
+                    <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-[4/5] bg-slate-800">
+                        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=900&auto=format&fit=crop&q=80" 
+                             alt="مظلات كابولي معمارية" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-28">
+        
+        <!-- قسم الحاسبة التقديرية التفاعلية -->
+        <section id="calculator" class="space-y-12 scroll-mt-24">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">أداة تسعير فورية</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">احسب تكلفة مظلتك مبدئياً</h2>
+                <p class="text-slate-400">حدد النوع والمساحة والمدينة للحصول على تقدير فوري وإرسال طلبك مباشرة على واتساب.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- خيارات الاختيار -->
+                <div class="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-8 border border-white/10 space-y-8">
+                    <!-- اختيار النوع -->
+                    <div class="space-y-4">
+                        <label class="block text-sm font-semibold text-slate-300">1. اختر نوع التغطية أو المنشأة:</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                            <button type="button" onclick="selectType('PVC', 130)" class="type-btn p-4 rounded-2xl border border-white/10 bg-slate-800/40 hover:bg-slate-800 text-right transition-all group active-type">
+                                <span class="block font-bold text-sm text-white group-hover:text-blue-400">مظلات PVC كورية</span>
+                                <span class="block text-xs text-slate-400 mt-1">115 - 145 ر.س/م²</span>
+                            </button>
+                            <button type="button" onclick="selectType('CAPOLI', 185)" class="type-btn p-4 rounded-2xl border border-white/10 bg-slate-800/40 hover:bg-slate-800 text-right transition-all group">
+                                <span class="block font-bold text-sm text-white group-hover:text-blue-400">مظلات كابولي معلقة</span>
+                                <span class="block text-xs text-slate-400 mt-1">165 - 210 ر.س/م²</span>
+                            </button>
+                            <button type="button" onclick="selectType('HDPE', 105)" class="type-btn p-4 rounded-2xl border border-white/10 bg-slate-800/40 hover:bg-slate-800 text-right transition-all group">
+                                <span class="block font-bold text-sm text-white group-hover:text-blue-400">بولي إيثيلين HDPE</span>
+                                <span class="block text-xs text-slate-400 mt-1">95 - 120 ر.س/م²</span>
+                            </button>
+                            <button type="button" onclick="selectType('PERGOLA', 220)" class="type-btn p-4 rounded-2xl border border-white/10 bg-slate-800/40 hover:bg-slate-800 text-right transition-all group">
+                                <span class="block font-bold text-sm text-white group-hover:text-blue-400">برجولات ولكسان</span>
+                                <span class="block text-xs text-slate-400 mt-1">190 - 250 ر.س/م²</span>
+                            </button>
+                            <button type="button" onclick="selectType('SAWATIR', 135)" class="type-btn p-4 rounded-2xl border border-white/10 bg-slate-800/40 hover:bg-slate-800 text-right transition-all group">
+                                <span class="block font-bold text-sm text-white group-hover:text-blue-400">سواتر حديد شرائح</span>
+                                <span class="block text-xs text-slate-400 mt-1">120 - 155 ر.س/م²</span>
+                            </button>
+                            <button type="button" onclick="selectType('PVDF', 255)" class="type-btn p-4 rounded-2xl border border-white/10 bg-slate-800/40 hover:bg-slate-800 text-right transition-all group">
+                                <span class="block font-bold text-sm text-white group-hover:text-blue-400">شد إنشائي PVDF</span>
+                                <span class="block text-xs text-slate-400 mt-1">220 - 290 ر.س/م²</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- التحكم بالمساحة -->
+                    <div class="space-y-4 pt-4 border-t border-white/10">
+                        <div class="flex justify-between items-center">
+                            <label class="text-sm font-semibold text-slate-300">2. المساحة التقريبية (متر مربع):</label>
+                            <span id="areaValue" class="text-lg font-bold text-blue-400">40 م²</span>
+                        </div>
+                        <input type="range" id="areaSlider" min="15" max="200" value="40" oninput="calculate()" class="w-full accent-blue-600 bg-slate-700 h-2 rounded-lg cursor-pointer">
+                        
+                        <!-- أزرار مساحات سريعة -->
+                        <div class="flex gap-2 flex-wrap">
+                            <button type="button" onclick="setArea(18)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300">18 م²</button>
+                            <button type="button" onclick="setArea(30)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300">30 م²</button>
+                            <button type="button" onclick="setArea(48)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300">48 م²</button>
+                            <button type="button" onclick="setArea(80)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300">80 م²</button>
+                        </div>
+                    </div>
+
+                    <!-- المدينة والتشطيب -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-white/10">
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-300">3. المدينة:</label>
+                            <select id="citySelect" onchange="calculate()" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+                                <option value="الرياض">الرياض</option>
+                                <option value="الدمام / الخبر">الدمام / الخبر</option>
+                            </select>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-300">4. نوع الدهان/المعالجة:</label>
+                            <select id="finishSelect" onchange="calculate()" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+                                <option value="أساسي">إيبوكسي قياسي</option>
+                                <option value="فرن حراري">فرن حراري (+15 ر.س/م²)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- لوحة الملخص والنتيجة -->
+                <div class="lg:col-span-4 glass-card rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+                    <h3 class="text-xl font-bold text-white">ملخص التسعير</h3>
+                    
+                    <div class="space-y-4 pt-4 border-t border-white/10">
+                        <div class="flex justify-between text-sm text-slate-400">
+                            <span>السعر التقديري للمتر:</span>
+                            <span id="unitPriceDisplay" class="font-semibold text-white">145 ر.س</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-slate-400">
+                            <span>الخصم المطبق:</span>
+                            <span id="discountDisplay" class="font-semibold text-emerald-400">0%</span>
+                        </div>
+                        <div class="flex justify-between items-baseline pt-4 border-t border-white/10">
+                            <span class="text-slate-400">الإجمالي التقديري:</span>
+                            <div>
+                                <span id="totalPriceDisplay" class="text-3xl font-extrabold text-blue-400">5,800</span>
+                                <span class="text-xs text-slate-400 mr-1">ر.س</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        * هذا السعر تقديري أولي شامل التوريد والتركيب. السعر النهائي يتحدد بدقة بعد المعاينة الميدانية المجانية.
+                    </p>
+
+                    <a id="whatsappQuoteBtn" href="#" target="_blank"
+                       class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-600/20">
+                        <span>إرسال الطلب عبر واتساب</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم الفرز التفاعلي ومعرض الأعمال -->
+        <section class="space-y-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">معرض الأعمال الميداني</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">مشاريعنا المنفذة في الميدان</h2>
+                </div>
+                
+                <div class="flex flex-wrap gap-2 p-1 bg-slate-800/60 rounded-xl border border-white/10">
+                    <button onclick="filterProjects('all')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white shadow transition-all">الكل</button>
+                    <button onclick="filterProjects('مظلات كابولي')" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition-all">مظلات سيارات</button>
+                    <button onclick="filterProjects('سواتر حديد')" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition-all">سواتر</button>
+                    <button onclick="filterProjects('هناجر تجارية')" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition-all">هناجر</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+                <!-- المشروع 1 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group" data-category="مظلات كابولي">
+                    <div class="relative overflow-hidden aspect-[16/10] bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=600&auto=format&fit=crop&q=80" 
+                             alt="مظلات سيارات" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-slate-900/90 backdrop-blur-md text-blue-400 text-xs font-bold px-3.5 py-1.5 rounded-lg border border-white/10">
+                            مظلات كابولي
+                        </span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <span class="text-xs text-blue-400 font-semibold">الرياض - حي الياسمين</span>
+                            <h3 class="text-xl font-bold mt-1">مشروع تغطية مواقف فلل فاخرة</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            هيكل حديدي ثقيل بدون أعمدة أمامية، مغطى بأقمشة PVC كورية وزن 1100 جرام مقاومة للحرارة العالية والأشعة فوق البنفسجية.
+                        </p>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-xs text-slate-500">النوع: مظلات كابولي</span>
+                            <a href="https://wa.me/966500000000?text=استفسار%20عن%20مظلات%20الكابولي" 
+                               class="text-sm font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1">
+                                اطلب تصميم مشابه ←
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المشروع 2 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group" data-category="سواتر حديد">
+                    <div class="relative overflow-hidden aspect-[16/10] bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&auto=format&fit=crop&q=80" 
+                             alt="سواتر حديد" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-slate-900/90 backdrop-blur-md text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-lg border border-white/10">
+                            سواتر حديد
+                        </span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <span class="text-xs text-emerald-400 font-semibold">الدمام - حي الشاطئ</span>
+                            <h3 class="text-xl font-bold mt-1">سواتر محيطية للخصوصية التامة</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            تصميم مشغول بألواح حديدية معزولة بدهانات نارية مقاومة للصدأ والرطوبة العالية، توفر حماية وعزل بصري ممتاز للمنازل.
+                        </p>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-xs text-slate-500">النوع: سواتر حديد</span>
+                            <a href="https://wa.me/966500000000?text=استفسار%20عن%20سواتر%20الحديد" 
+                               class="text-sm font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1">
+                                اطلب تصميم مشابه ←
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المشروع 3 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group" data-category="هناجر تجارية">
+                    <div class="relative overflow-hidden aspect-[16/10] bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&auto=format&fit=crop&q=80" 
+                             alt="هناجر ومستودعات" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-slate-900/90 backdrop-blur-md text-amber-400 text-xs font-bold px-3.5 py-1.5 rounded-lg border border-white/10">
+                            هناجر تجارية
+                        </span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <span class="text-xs text-amber-400 font-semibold">الدمام - المدينة الصناعية</span>
+                            <h3 class="text-xl font-bold mt-1">مستودع تجاري متكامل (جمالونات)</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            إنشاء هيكل حديدي متكامل مع تشينكو معزول حرارياً مطابق لاشتراطات الدفاع المدني والبلدية، مجهز للأحمال الثقيلة.
+                        </p>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-xs text-slate-500">النوع: هناجر</span>
+                            <a href="https://wa.me/966500000000?text=استفسار%20عن%20تنفيذ%20هنجر%20تجاري" 
+                               class="text-sm font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1">
+                                اطلب تصميم مشابه ←
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم مقارنة الخامات -->
+        <section class="glass-card rounded-3xl p-8 lg:p-14 border border-white/10 space-y-10">
+            <div class="max-w-3xl space-y-3">
+                <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">الشفافية في التنفيذ</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">مقارنة الخامات والمواصفات المعتمدة</h2>
+                <p class="text-slate-400">نحن لا نستخدم مواد مجهولة المصدر؛ كل خامة لها معيار هندسي محدد يضمن استثمارك.</p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                    <thead>
+                        <tr class="border-b border-white/10 text-slate-400 text-sm">
+                            <th class="py-4 px-4 font-bold">وجه المقارنة</th>
+                            <th class="py-4 px-4 font-bold text-blue-400">القماش الكوري (PVC)</th>
+                            <th class="py-4 px-4 font-bold text-indigo-400">القماش الألماني (PVDF)</th>
+                            <th class="py-4 px-4 font-bold text-slate-300">الهيكل الحديدي</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5 text-sm">
+                        <tr>
+                            <td class="py-4 px-4 font-semibold text-slate-300">بلد المنشأ والجودة</td>
+                            <td class="py-4 px-4 text-slate-400">كوري أصلي معتمد (عالي التحمل)</td>
+                            <td class="py-4 px-4 text-slate-400">ألماني فائق الجودة (عمر افتراضي أطول)</td>
+                            <td class="py-4 px-4 text-slate-400">حديد سابك / وطني بسماكات معتمدة</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-4 font-semibold text-slate-300">مقاومة الحرارة والشمس</td>
+                            <td class="py-4 px-4 text-slate-400">عازل للأشعة فوق البنفسجية بنسبة 95%</td>
+                            <td class="py-4 px-4 text-slate-400">عازل تام ومقاوم للبهتان وتغير اللون</td>
+                            <td class="py-4 px-4 text-slate-400">دهانات نارية مقاومة للصدأ والتآكل</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-4 font-semibold text-slate-300">الضمان المكتوب</td>
+                            <td class="py-4 px-4 text-blue-400 font-bold">10 سنوات</td>
+                            <td class="py-4 px-4 text-indigo-400 font-bold">15 سنة</td>
+                            <td class="py-4 px-4 text-emerald-400 font-bold">ضمان إنشائي شامل</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- خطوات الحجز الواضحة -->
+        <section class="space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">طريقة العمل</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">خطوات تنفيذ مشروعك بوضوح</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="glass-card p-6 rounded-2xl space-y-3 relative">
+                    <span class="text-3xl font-extrabold text-blue-500/40">01</span>
+                    <h3 class="font-bold">التواصل وطلب المعاينة</h3>
+                    <p class="text-slate-400 text-sm">رسالة واتساب سريعة لتحديد موعد الزيارة الميدانية المجانية.</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-3 relative">
+                    <span class="text-3xl font-extrabold text-blue-500/40">02</span>
+                    <h3 class="font-bold">الرفع والمقاسات</h3>
+                    <p class="text-slate-400 text-sm">فريقنا الهندسي يرفع المقاسات ويدرس طبيعة الموقع بدقة.</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-3 relative">
+                    <span class="text-3xl font-extrabold text-blue-500/40">03</span>
+                    <h3 class="font-bold">الاعتماد والتصنيع</h3>
+                    <p class="text-slate-400 text-sm">اعتماد عرض السعر وبدء التصنيع والدهان في الورشة.</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-3 relative">
+                    <span class="text-3xl font-extrabold text-blue-500/40">04</span>
+                    <h3 class="font-bold">التركيب والتسليم</h3>
+                    <p class="text-slate-400 text-sm">النقل والتركيب في موقعك مع ضمان الجودة والتسليم النهائي.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم طلب السعر النهائي (CTA) -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-700 p-10 lg:p-16 text-center text-white shadow-2xl">
+            <div class="max-w-2xl mx-auto space-y-6 relative z-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-blue-200">لا تؤجل حماية ممتلكاتك</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">مشروعك جاهز للرفع والمقاسات؟</h2>
+                <p class="text-blue-100 text-lg leading-relaxed">
+                    تواصل مباشرة مع المهندس المختص عبر واتساب، احصل على استشارة فورية وحدد موعد المعاينة الميدانية.
+                </p>
+                <div class="pt-4">
+                    <a href="https://wa.me/966500000000?text=مرحباً،%20محتاج%20عرض%20سعر%20لمشروع%20جديد" 
+                       target="_blank"
+                       class="bg-white text-blue-700 hover:bg-slate-100 font-bold px-10 py-5 rounded-2xl inline-flex items-center gap-3 transition-all shadow-xl text-lg">
+                        <span>تواصل عبر واتساب الآن</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500 gap-6">
+            <div class="flex items-center gap-2 font-bold">
+                <span>آفاق الظل للمقاولات والمظلات</span>
+            </div>
+            <div class="flex items-center gap-8">
+                <span>الرياض</span>
+                <span>الدمام</span>
+            </div>
+            <p class="text-xs">© 2026 جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- السكريبت (الفلترة + التبديل الليلي/النهاري + الحاسبة) -->
+    <script>
+        // بيانات الأنواع
+        const types = {
+            'PVC': { name: 'مظلات PVC كورية', min: 115, max: 145 },
+            'CAPOLI': { name: 'مظلات كابولي معلقة', min: 165, max: 210 },
+            'HDPE': { name: 'بولي إيثيلين HDPE', min: 95, max: 120 },
+            'PERGOLA': { name: 'برجولات ولكسان', min: 190, max: 250 },
+            'SAWATIR': { name: 'سواتر حديد شرائح', min: 120, max: 155 },
+            'PVDF': { name: 'شد إنشائي PVDF', min: 220, max: 290 }
+        };
+
+        let selectedType = 'PVC';
+        let baseUnitPrice = 130; // المتوسط المبدئي
+
+        function selectType(typeKey, unitPrice) {
+            selectedType = typeKey;
+            baseUnitPrice = unitPrice;
+
+            document.querySelectorAll('.type-btn').forEach(btn => btn.classList.remove('active-type', 'border-blue-500', 'bg-slate-800'));
+            event.currentTarget.classList.add('active-type', 'border-blue-500', 'bg-slate-800');
+
+            calculate();
+        }
+
+        function setArea(val) {
+            document.getElementById('areaSlider').value = val;
+            calculate();
+        }
+
+        function calculate() {
+            const area = parseInt(document.getElementById('areaSlider').value);
+            const city = document.getElementById('citySelect').value;
+            const finish = document.getElementById('finishSelect').value;
+
+            document.getElementById('areaValue').textContent = `${area} م²`;
+
+            // إضافة تكلفة الفرن إن وُجدت
+            let currentUnitPrice = baseUnitPrice;
+            if (finish === 'فرن حراري') {
+                currentUnitPrice += 15;
+            }
+
+            // تطبيق خصم المساحات الكبيرة
+            let discount = 0;
+            if (area >= 100) {
+                discount = 8;
+            } else if (area >= 50) {
+                discount = 4;
+            }
+
+            const effectiveUnitPrice = currentUnitPrice * (1 - discount / 100);
+            const total = Math.round(area * effectiveUnitPrice);
+
+            // تحديث الواجهة
+            document.getElementById('unitPriceDisplay').textContent = `${Math.round(currentUnitPrice)} ر.س`;
+            document.getElementById('discountDisplay').textContent = `${discount}%`;
+            document.getElementById('totalPriceDisplay').textContent = total.toLocaleString();
+
+            // تحديث زر واتساب التفاعلي
+            const typeName = types[selectedType].name;
+            const message = `مرحباً، أود الاستفسار عن تنفيذ "${typeName}" بمساحة ${area} م² في مدينة ${city} (بدهان ${finish}). السعر التقديري: ${total.toLocaleString()} ر.س.`;
+            const encodedMessage = encodeURIComponent(message);
+            document.getElementById('whatsappQuoteBtn').href = `https://wa.me/966500000000?text=${encodedMessage}`;
+        }
+
+        // الفلترة
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('button');
+            
+            buttons.forEach(btn => btn.classList.remove('bg-blue-600', 'text-white', 'shadow'));
+            event.target.classList.add('bg-blue-600', 'text-white', 'shadow');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // التبديل الليلي/النهاري
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+
+            const themeIcon = document.getElementById('themeIcon');
+            const themeText = document.getElementById('themeText');
+            
+            if (newTheme === 'dark') {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'الوضع النهاري';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'الوضع الليلي';
+            }
+        }
+
+        // تطبيق الوضع المخزن عند التحميل وتشغيل الحاسبة أول مرة
+        window.onload = () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.body.setAttribute('data-theme', savedTheme);
+                const themeIcon = document.getElementById('themeIcon');
+                const themeText = document.getElementById('themeText');
+                if (savedTheme === 'dark') {
+                    themeIcon.textContent = '☀️';
+                    themeText.textContent = 'الوضع النهاري';
+                }
+            }
+            calculate();
+        };
+    </script>
+</body>
+</html>
